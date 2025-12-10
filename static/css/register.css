@@ -1,0 +1,147 @@
+/* =====================================================
+   GLOBAL & LAYOUT SETUP
+===================================================== */
+/* These variables are required for the styles below */
+:root {
+  --bg-dark: #03034e;
+  --accent1: #0a0253;
+  --accent2: #1c0249;
+  --text: #f3f4f6;
+  --muted: #a1a1aa;
+  --input-bg: rgba(255, 255, 255, 0.05);
+  --font: 'Poppins', sans-serif;
+}
+
+/* Ensure body is dark for the neon/glow effects to work well */
+body {
+    background: radial-gradient(circle at 20% 20%, #1f1f2e, var(--bg-dark) 80%);
+    color: var(--text);
+}
+
+/* Centering container (as defined in your HTML and previous fix) */
+.main {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* =====================================================
+   FORM CONTAINER
+===================================================== */
+.container {
+    width: 100%;
+    max-width: 450px;
+    /* Glass Effect */
+    background: rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(15px);
+    border-radius: 20px;
+    padding: 40px;
+    /* Shadow (dark purple/blue) */
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.5), 0 0 20px rgba(12, 1, 54, 0.4);
+}
+
+.container h1 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #fff;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.3);
+}
+
+/* Info/Error Message Styling (for the h3 or div tag) */
+.error-message {
+    padding: 10px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    background-color: rgba(255, 0, 0, 0.2); 
+    color: #ffcccc; 
+    border: 1px solid rgba(255, 0, 0, 0.4);
+    text-align: center;
+    font-weight: bold;
+    font-size: 1rem;
+}
+
+/* Form Elements */
+.input-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px; /* Increased gap */
+}
+
+.input-group label {
+    font-size: 1rem;
+    color: var(--text); /* Changed from muted for better visibility */
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.input-group input {
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid var(--accent1); 
+    background: rgba(255, 255, 255, 0.1); /* Lighter input background */
+    color: var(--text);
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.input-group input:focus {
+    border: 1px solid #ffffff; 
+    box-shadow: 0 0 15px #ffffff20, 0 0 10px var(--accent1); /* Soft inner glow */
+    background: rgba(255, 255, 255, 0.12);
+}
+
+/* Button (Gradient/Glow Style) */
+button[type="submit"] {
+    padding: 15px 0;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #5b21b6, #7c3aed); /* Brighter gradient */
+    color: #fff;
+    font-weight: 600;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 15px rgba(124, 58, 237, 0.5);
+    margin-top: 10px;
+}
+
+button[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 25px rgba(124, 58, 237, 0.8);
+}
+
+
+/* Links at the bottom (Corrected color) */
+.links {
+    margin-top: 25px;
+    font-size: 1rem; /* Better font size */
+    text-align: center;
+}
+
+.links a {
+    color: #ffffff; /* **CRITICAL FIX: Bright color for contrast** */
+    text-decoration: none;
+    padding: 5px 8px;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+.links a:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+    text-shadow: 0 0 10px #7c3aed;
+}
+
+/* =====================================================
+   RESPONSIVENESS
+===================================================== */
+@media (max-width: 500px) {
+    .container {
+        padding: 30px 20px;
+        width: 90%;
+    }
+}

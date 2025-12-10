@@ -1,0 +1,168 @@
+/* =====================================================
+   GLOBAL & LAYOUT SETUP
+===================================================== */
+/* Ensure body is dark for the neon/glow effects to work well */
+body {
+    background-color: #0a0f1f; /* Dark background from previous discussion */
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.main {
+    flex-grow: 1; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 20px;
+    gap: 50px;
+}
+
+/* =====================================================
+   LEFT SECTION (Logo/Branding)
+===================================================== */
+.left {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.left .logo {
+    font-size: 4rem;
+    font-weight: bold;
+    color: #00eaff; /* Neon blue color */
+    text-shadow: 0 0 10px #00eaff, 0 0 20px rgba(0, 234, 255, 0.5);
+    margin: 0;
+}
+
+.divider {
+    width: 2px;
+    height: 300px;
+    background: linear-gradient(to bottom, transparent, #00eaff, transparent);
+    box-shadow: 0 0 10px #00eaff;
+}
+
+/* =====================================================
+   RIGHT SECTION (Login Form Box)
+===================================================== */
+.login-box {
+    width: 350px;
+    padding: 40px;
+    border-radius: 18px;
+    /* Glass Effect */
+    background: rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(0, 234, 255, 0.25);
+    /* Neon Shadow */
+    box-shadow: 0 8px 25px rgba(0, 234, 255, 0.18),
+                inset 0 0 12px rgba(0, 234, 255, 0.12);
+}
+
+.login-box h2 {
+    color: #ffffff;
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 2rem;
+}
+
+/* Info/Error Message Styling (for the h3 tag) */
+.login-box h3 {
+    padding: 10px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    background-color: rgba(255, 0, 0, 0.2); 
+    color: #ffcccc; 
+    border: 1px solid rgba(255, 0, 0, 0.4);
+    text-align: center;
+    font-weight: bold;
+    font-size: 1rem;
+}
+
+/* Form Inputs */
+.input-group {
+    margin-bottom: 15px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 5px;
+    color: #00eaff;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #00eaff;
+    border-radius: 8px;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    box-sizing: border-box;
+}
+
+.input-group input:focus {
+    outline: none;
+    box-shadow: 0 0 10px rgba(0, 234, 255, 0.8);
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* Button (Neon Style) */
+.btn {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    margin-top: 15px;
+    background: #00eaff;
+    color: #0a0f1f;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 10px #00eaff;
+}
+
+.btn:hover {
+    background: #00c6d7;
+    box-shadow: 0 0 25px #00eaff;
+    transform: translateY(-2px);
+}
+
+/* Extra Links (Forgot Password / Register) */
+.extra {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 0.95rem;
+}
+
+.extra a {
+    color: #ffffff; /* Bright color for contrast */
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.extra a:hover {
+    color: #00eaff;
+    text-shadow: 0 0 5px #00eaff;
+}
+
+/* =====================================================
+   RESPONSIVENESS
+===================================================== */
+@media (max-width: 800px) {
+    .main {
+        flex-direction: column;
+        gap: 20px;
+    }
+    .divider {
+        display: none;
+    }
+    .left {
+        align-items: center;
+    }
+    .login-box {
+        width: 90%;
+        max-width: 350px;
+    }
+}

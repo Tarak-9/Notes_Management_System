@@ -1,0 +1,72 @@
+/* ===== PROFESSIONAL EDIT NOTE CSS ===== */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #021952;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    max-width: 600px;
+    margin-top: 80px;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #333333;
+    font-weight: 700;
+    font-size: 28px;
+}
+
+/* Card-like form container */
+form {
+    background-color: #0f0568;
+    padding: 35px 30px;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease-in-out;
+}
+
+form:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+input.form-control,
+textarea.form-control {
+    border-radius: 12px;
+    border: 1px solid #12438e;
+    padding: 12px 15px;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+input.form-control:focus,
+textarea.form-control:focus {
+    border-color: #04088e;
+    box-shadow: 0 0 12px rgba(90, 96, 241, 0.25);
+    outline: none;
+}
+
+textarea.form-control {
+    min-height: 150px;
+    resize: vertical;
+}
+
+button.btn-success {
+    width: 100%;
+    background: linear-gradient(90deg, #181d98, #341dc9);
+    border: none;
+    border-radius: 12px;
+    padding: 14px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button.btn-success:hover {
+    opacity: 0.9;
+    transform: scale(1.01);
+}

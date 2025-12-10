@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Notes App{% endblock %}</title>
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}"> 
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/navbar.css') }}"> 
+    
+    {% block extra_css %}{% endblock %}
+
+    <style>
+        /* CRITICAL FIX: Since base.css uses a light background, 
+           we need to ensure the variables required by navbar.css are defined. 
+           If you want a consistent dark theme, you should change the background 
+           in base.css as well, but this fixes the variable issue for now. */
+        :root {
+            --color-accent1: #320895;
+            --color-accent2: #0c0136;
+            --color-accent3: #24045c;
+            --color-text: #f5f5f7;
+            --font-secondary: 'Space Grotesk', sans-serif;
+            --shadow-glow: 0 0 20px var(--color-accent1), 0 0 40px var(--color-accent2), 0 0 60px var(--color-accent3);
+            --anim-glow-duration: 3s;
+        }
+    </style>
+</head>
+<body>
+
+    {% include 'navbar.html' %}
+
+    <main class="content">
+        {% block content %}{% endblock %}
+    </main>
+
+    {% include 'footer.html' %}
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

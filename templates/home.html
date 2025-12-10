@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Home | Notes{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="main-wrapper">
+
+    <div class="content">
+
+        <h1 class="glow-title">Welcome to <span>NOTES</span></h1>
+        <p class="subtitle">Manage your notes securely and efficiently.</p>
+
+        <div class="divider"></div>
+
+        <!-- Action Cards -->
+        <div class="actions-group">
+
+            <div class="actions action-blue">
+                <h2>Login</h2>
+                <a class="neon-btn blue" href="{{ url_for('login') }}">Go to Login</a>
+            </div>
+
+            <div class="actions action-pink">
+                <h2>Register</h2>
+                <a class="neon-btn pink" href="{{ url_for('register') }}">Create Account</a>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

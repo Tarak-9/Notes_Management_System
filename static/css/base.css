@@ -1,0 +1,29 @@
+/* Make layout fill the screen */
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    /* CHANGE THIS to a dark background for neon effects to work */
+    background: #0a0f1f; 
+    color: #f5f5f7; /* Keep text light for contrast */
+}
+
+/* Main content grows to push footer down */
+main.content {
+    flex: 1;
+}
+
+/* Footer always at bottom and centered */
+footer {
+    width: 100%;
+    background: #34495e;
+    color: #ecf0f1;
+    text-align: center;
+    padding: 1.4rem 0;
+    margin-top: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}

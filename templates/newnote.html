@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block title %}Create New Note | Notes{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="note-form-container">
+    <h2>Create a New Note</h2>
+    <form method="POST" action="/createnote">
+        <input type="text" name="title" placeholder="Note Title (Optional)">
+        <textarea name="content" placeholder="Write your note..." rows="8" required></textarea>
+        <button type="submit" class="btn primary-btn">Save Note</button>
+    </form>
+    <br>
+    <a href="/dashboard" class="btn secondary-btn">Back to Dashboard</a>
+</div>
+{% endblock %}

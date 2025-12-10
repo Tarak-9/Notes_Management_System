@@ -1,0 +1,97 @@
+/* ===============================
+   VARIABLES (Assuming these are inherited/defined globally or in base.css)
+   =============================== */
+:root {
+  --color-accent1: #320895;
+  --color-accent2: #0c0136;
+  --color-accent3: #24045c;
+  --color-text: #f5f5f7;
+  --font-secondary: 'Space Grotesk', sans-serif;
+  --shadow-glow: 0 0 20px var(--color-accent1), 0 0 40px var(--color-accent2), 0 0 60px var(--color-accent3);
+  --anim-glow-duration: 3s;
+}
+
+/* ===============================
+   NAVBAR BASE STYLES
+   =============================== */
+.nav-bar {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.3rem 3rem;
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 0 40px rgba(20, 3, 55, 0.3);
+}
+
+/* ===============================
+   LOGO
+   =============================== */
+.nav-bar .logo {
+  font-family: var(--font-secondary);
+  font-size: 2.5rem;
+  font-weight: 700;
+  background: linear-gradient(
+    90deg,
+    var(--color-accent1),
+    var(--color-accent2),
+    var(--color-accent3)
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: var(--shadow-glow);
+  cursor: pointer;
+  animation: glowPulse var(--anim-glow-duration) infinite alternate;
+  transition: transform 0.3s ease;
+}
+
+.nav-bar .logo:hover {
+  transform: scale(1.1);
+}
+
+/* ===============================
+   NAV LINKS
+   =============================== */
+.nav-links {
+  display: flex;
+  gap: 2.2rem;
+  list-style: none;
+}
+
+.nav-links a {
+  text-decoration: none;
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--color-text);
+  letter-spacing: 0.5px;
+  padding: 0.5rem 0.8rem;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+/* Hover Glow */
+.nav-links a:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 
+    0 0 15px var(--color-accent1),
+    0 0 30px var(--color-accent2),
+    0 0 45px var(--color-accent3);
+}
+
+/* Keyframes for the logo pulse effect */
+@keyframes glowPulse {
+  from {
+    text-shadow: 0 0 10px var(--color-accent1), 0 0 20px var(--color-accent2);
+  }
+  to {
+    text-shadow: 0 0 20px var(--color-accent1), 0 0 30px var(--color-accent3);
+  }
+}

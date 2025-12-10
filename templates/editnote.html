@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block title %}Edit Note | Notes{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/editnote.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Edit Note</h2>
+    {% if note %}
+    <form action="{{ url_for('edit_note', note_id=note.id) }}" method="POST">
+        <div class="mb-2">
+            <label for="title">Title</label>
+            <input type="text" name="title" id="title" class="form-control" value="{{ note.title }}" required>
+        </div>
+        <div class="mb-2">
+            <label for="content">Content</label>
+            <textarea name="content" id="content" class="form-control" rows="5" required>{{ note.content }}</textarea>
+        </div>
+        <button type="submit" class="btn btn-success">Update Note</button>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Cancel</a>
+    </form>
+    {% else %}
+    <p>Note not found.</p>
+    <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+    {% endif %}
+</div>
+{% endblock %}
